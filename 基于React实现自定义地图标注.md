@@ -20,8 +20,6 @@
 
 ​			图 1 地图组成部分
 
-> [!NOTE]
->
 > 说明：以下步骤提到的 API 主要基于 React 17 版本。
 
 主流程实现步骤：
@@ -30,20 +28,14 @@
 
 2）获取地图标注数据，并存储到 React 主应用根节点的 Context Provider 中。
 
-> [!NOTE]
->
 > 标注数据通常是发送 Ajax 请求从服务端获取，再存入 Context Provider 中。
 
 3）调用地图 API 创建地图实例的真实 DOM 并挂载到 React 主应用的虚拟 DOM 子节点上。
 
-> [!NOTE]
->
 > 主流地图 API 创建的地图实例只能是真实 DOM，故该步骤实际是 React 虚拟 DOM 与地图真实 DOM 的衔接方法。
 
 4）遍历地图标注数据，依次创建地图标注真实 DOM 节点，在其内部通过 React 组定义组件的方式渲染地图标注。
 
-> [!NOTE]
->
 > 通过地图 API 创建的内部元素（指北针、图例、比例尺、标注）通常也只能是真实 DOM 节点。
 
 整体流程如下图：
@@ -70,20 +62,14 @@
 
 1）根据地图标注的类型加载对应的 React 自定义组件。
 
-> [!NOTE]
->
 > 需要预先开发好各种类型的地图标注，以 React 自定义组件的方式封装起来，在运行时通过标注类型来找到对应的 React 自定义组件，并加载到内存中。
 
 2）React 自定义组件内部通过 ReactDOM.createPortal 挂载到地图主体的真实 DOM 节点中。
 
-> [!NOTE]
->
 > 通过 ReactDOM.createPortal 实现了将 React 自定义组件创建为 Portal，它提供了一种将子节点渲染到存在于父组件以外的真实 DOM 节点的方案。
 
 3）React 自定义组件通过 React.useContext 获取上下文数据。
 
-> [!NOTE]
->
 > React.useContext 可以让自定义组件获取同一棵 React 树的上下文（Context）数据。
 
 子流程的步骤如下图：
